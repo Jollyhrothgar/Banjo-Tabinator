@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banjo Tablature Editor</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Banjo Tablature Editor</h1>
+        <div class="controls">
+            <div class="control-group">
+                <label>Main Capo:</label>
+                <select id="main-capo">
+                    <option value="0">Open (No Capo)</option>
+                    <option value="1">Fret 1</option>
+                    <option value="2">Fret 2</option>
+                    <option value="3">Fret 3</option>
+                    <option value="4">Fret 4</option>
+                    <option value="5">Fret 5</option>
+                    <option value="6">Fret 6</option>
+                    <option value="7">Fret 7</option>
+                    <option value="8">Fret 8</option>
+                    <option value="9">Fret 9</option>
+                    <option value="10">Fret 10</option>
+                    <option value="12">Fret 12</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>5th String Capo:</label>
+                <select id="fifth-capo">
+                    <option value="0">Open</option>
+                    <option value="5">Fret 5 (A)</option>
+                    <option value="7">Fret 7 (B)</option>
+                    <option value="9">Fret 9 (C#)</option>
+                    <option value="10">Fret 10 (D)</option>
+                    <option value="12">Fret 12 (E)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <div>
+                    <div>Note Duration:</div>
+                    <div id="duration-display">Quarter (Ctrl+Q)</div>
+                </div>
+            </div>
+            <button id="export-btn">Copy ASCII Tab</button>
+            <button id="play-btn">▶ Play</button>
+            <button id="download-btn">Download JSON</button>
+            <button id="upload-btn">Upload JSON</button>
+            <input type="file" id="file-input" accept=".json,.jsonl" style="display: none;">
+            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                <input type="checkbox" id="show-grid" checked>
+                <span>Show Grid</span>
+            </label>
+            <div class="help-text">
+                <strong>Duration:</strong> Ctrl+W/H/Q/E/S for Whole/Half/Quarter/Eighth/Sixteenth<br>
+                <strong>Entry:</strong> Click position, type fret (0-22), auto-advances. Arrow keys navigate. Tab jumps by duration.
+            </div>
+        </div>
+    </header>
+
+    <main id="tablature-container">
+        <!-- Tab rows will be generated here -->
+    </main>
+
+    <div id="input-hint" class="input-hint">
+        <strong>Fret Entry Mode</strong>
+        <div>Type fret number (0-22)</div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
